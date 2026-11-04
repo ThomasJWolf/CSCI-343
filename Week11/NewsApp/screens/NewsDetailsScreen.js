@@ -4,6 +4,7 @@ import { NEWS_ITEMS } from "../data/dummy_data";
 import BookmarkButton from "../components/BookmarkButton";
 import Colors from "../constants/colors";
 import { BookmarksContext } from "../store/context/bookmarks-context";
+import { useContext, useCallback } from "react";
 
 function NewsDetailsScreen(props) {
   const BookmarkedNewsCtx = useContext(BookmarksContext);
@@ -16,23 +17,26 @@ function NewsDetailsScreen(props) {
 
   const [pressed, setPressed] = useState(false);
 
-    function changeBookmarkStatusHandler() {
-      if (newsIsBookmarked) {
-        BookmarkedNewsCtx.removeFavorite(newsId);
-      } else {
-        BookmarkedNewsCtx.addFavorite(newsId);
-      }
+  const changeBookmarkStatusHandler = useCallback(() => {
+    if (newsIsBookmarked) {
+      BookmarkedNewsCtx.removeFavorite(newsId);
+    } else {
+      BookmarkedNewsCtx.addFavorite(newsId);
     }
+  }, [newsIsBookmarked, newsId, BookmarkedNewsCtx]);
 
 
   useLayoutEffect(() => {
     props.navigation.setOptions({
-      title: selectedNews.headline, // Display the headline as the title
+      title: selectedNews.headline,
       headerRight: () => (
-        <BookmarkButton pressed={newsIsBookmarked} onPress={changeBookmarkStatusHandler} />
+        <BookmarkButton 
+          pressed={newsIsBookmarked} 
+          onPress={changeBookmarkStatusHandler} 
+        />
       ),
     });
-  }, [props.navigation, pressed, changeBookmarkStatusHandler]);
+  }, [props.navigation, newsIsBookmarked, changeBookmarkStatusHandler]);
 
   return (
     <View style={styles.rootContainer}>

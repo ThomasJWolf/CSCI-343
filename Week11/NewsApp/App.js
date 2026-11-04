@@ -1,3 +1,4 @@
+import 'react-native-gesture-handler';
 import { StatusBar } from "expo-status-bar";
 import { useState, useMemo, useCallback } from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -14,8 +15,7 @@ import TechNewsScreen from "./screens/TechNewsScreen.js";
 import WorldNewsScreen from "./screens/WorldNewsScreen.js";
 import NewsDetailsScreen from "./screens/NewsDetailsScreen.js";
 import { Entypo, FontAwesome5 } from "@expo/vector-icons";
-import { BookmarksContextProvider } from "./store/context/bookmarks-context.js";
-
+import BookmarksContextProvider from "./store/context/bookmarks-context.js";
 // Create navigator objects
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -35,7 +35,7 @@ function DrawerNavigator() {
           fontSize: 40,
           color: Colors.accent800,
         },
-        sceneContainerStyle: { backgroundColor: Colors.primary300 },
+        sceneStyle: { backgroundColor: Colors.primary300 },
         drawerContentStyle: { backgroundColor: Colors.primary500 },
         drawerActiveTintColor: Colors.primary300o5,
         drawerInactiveTintColor: Colors.primary300,
@@ -143,36 +143,32 @@ export default function App() {
     return null;
   } else {
     return (
-      <>
+      <View style={styles.container} onLayout={onLayoutRootView}>
         <StatusBar style="light" />
         <BookmarksContextProvider>
-        <NavigationContainer style={styles.container}>
-          <Stack.Navigator
-            initialRouteName="DrawerNavigator"
-            screenOptions={{
-              headerTintColor: Colors.primary300,
-              headerStyle: { backgroundColor: Colors.primary500 },
-              contentStyle: { backgroundColor: "black" },
-            }}
-          >
-            <Stack.Screen
-              name="DrawerNavigator"
-              component={DrawerNavigator}
-              options={{
-                headerShown: false,
+          <NavigationContainer>
+            <Stack.Navigator
+              initialRouteName="DrawerNavigator"
+              screenOptions={{
+                headerTintColor: Colors.primary300,
+                headerStyle: { backgroundColor: Colors.primary500 },
+                contentStyle: { backgroundColor: "black" },
               }}
-            />
-            <Stack.Screen
-              name="NewsDetails"
-              component={NewsDetailsScreen}
-              options={{
-                headerBackTitleVisible: false,
-              }}
-            />
-          </Stack.Navigator>
-        </NavigationContainer>
+            >
+              <Stack.Screen
+                name="DrawerNavigator"
+                component={DrawerNavigator}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="NewsDetails"
+                component={NewsDetailsScreen}
+                options={{ headerBackTitleVisible: false }}
+              />
+            </Stack.Navigator>
+          </NavigationContainer>
         </BookmarksContextProvider>
-      </>
+      </View>
     );
   }
 }
@@ -180,9 +176,7 @@ export default function App() {
 // Stylesheet for the app
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flex: 1, // Removed alignItems and alignContent so the navigators can expand to full width
     backgroundColor: "#fff",
-    alignItems: "center",
-    alignContent: "center",
   },
 });
