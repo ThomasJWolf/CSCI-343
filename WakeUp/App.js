@@ -1,3 +1,4 @@
+import "react-native-gesture-handler";
 import { StatusBar } from "expo-status-bar";
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { Settings, StyleSheet, Text, View } from "react-native";
@@ -37,7 +38,7 @@ const Tab = createBottomTabNavigator();
 function DrawerNavigator() {
   return (
     <Drawer.Navigator
-      initialRouteName="Clocks"
+      initialRouteName="Clocks&Timers"
       drawerPosition="right" // Optional: Set this if the drawer should slide from the right
       screenOptions={({ navigation }) => ({
         headerTintColor: "white",
@@ -48,7 +49,7 @@ function DrawerNavigator() {
           fontSize: 40,
           color: Colors.primary300,
         },
-        sceneContainerStyle: { backgroundColor: Colors.primary300 },
+        sceneStyle: { backgroundColor: Colors.primary300 },
         drawerContentStyle: { backgroundColor: Colors.primary500 },
         drawerActiveTintColor: Colors.primary300o5,
         drawerInactiveTintColor: Colors.primary300,
