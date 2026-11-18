@@ -22,9 +22,7 @@ function TimersScreen() {
     timers && Array.isArray(timers) ? timers.filter((timer) => timer) : [];
 
   useEffect(() => {
-    if (displayedTimers.length === 0) {
-      dispatch(initializeTimers());
-    }
+    dispatch(initializeTimers());
     const fetchData = async () => {
       // Example async function
       const response = true;
@@ -52,7 +50,6 @@ function TimersScreen() {
           visible={modalIsVisible}
           onClose={() => {
             setModalIsVisible(false);
-            forceUpdate();
           }}
         />
       </View>
